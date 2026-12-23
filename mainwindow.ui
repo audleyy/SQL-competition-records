@@ -1,0 +1,283 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+  <class>MainWindow</class>
+  <widget name="MainWindow" class="QMainWindow">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>1000</width>
+        <height>600</height>
+      </rect>
+    </property>
+    <property name="windowTitle">
+      <string>CTF Manager — CyberNSK</string>
+    </property>
+    <widget name="centralWidget" class="QWidget">
+      <layout name="mainLayout" class="QVBoxLayout">
+        <item>
+          <widget name="titleLabel" class="QLabel">
+            <property name="text">
+              <string>CyberNSK   •   Студенческий зачет   •   28 ноября 2026</string>
+            </property>
+          </widget>
+        </item>
+        <item>
+          <widget name="mainTabs" class="QTabWidget">
+            <widget name="teamsTab" class="QWidget">
+              <attribute name="title">
+                <string>Команды</string>
+              </attribute>
+              <layout name="teamsPageLayout" class="QHBoxLayout" stretch="3,1">
+                <item>
+                  <widget name="teamsBox" class="QGroupBox">
+                    <property name="title">
+                      <string>Команды</string>
+                    </property>
+                    <layout name="teamsLayout" class="QVBoxLayout">
+                      <item>
+                        <widget name="teamsTable" class="QTableView">
+                          <property name="selectionBehavior">
+                            <enum>QAbstractItemView::SelectRows</enum>
+                          </property>
+                          <property name="selectionMode">
+                            <enum>QAbstractItemView::SingleSelection</enum>
+                          </property>
+                          <property name="editTriggers">
+                            <set>QAbstractItemView::NoEditTriggers</set>
+                          </property>
+                        </widget>
+                      </item>
+                    </layout>
+                  </widget>
+                </item>
+                <item>
+                  <widget name="participantsBox" class="QGroupBox">
+                    <property name="title">
+                      <string>Состав команды</string>
+                    </property>
+                    <layout name="participantsLayout" class="QVBoxLayout">
+                      <item>
+                        <widget name="participantsTable" class="QTableView">
+                          <property name="selectionBehavior">
+                            <enum>QAbstractItemView::SelectRows</enum>
+                          </property>
+                          <property name="selectionMode">
+                            <enum>QAbstractItemView::SingleSelection</enum>
+                          </property>
+                          <property name="editTriggers">
+                            <set>QAbstractItemView::NoEditTriggers</set>
+                          </property>
+                        </widget>
+                      </item>
+                    </layout>
+                  </widget>
+                </item>
+              </layout>
+            </widget>
+            <widget name="tasksTab" class="QWidget">
+              <attribute name="title">
+                <string>Задания</string>
+              </attribute>
+              <layout name="tasksPageLayout" class="QVBoxLayout">
+                <item>
+                  <widget name="tasksTable" class="QTableView">
+                    <property name="selectionBehavior">
+                      <enum>QAbstractItemView::SelectRows</enum>
+                    </property>
+                    <property name="selectionMode">
+                      <enum>QAbstractItemView::SingleSelection</enum>
+                    </property>
+                    <property name="editTriggers">
+                      <set>QAbstractItemView::NoEditTriggers</set>
+                    </property>
+                  </widget>
+                </item>
+                <item>
+                  <layout name="pointsLayout" class="QHBoxLayout">
+                    <item>
+                      <widget name="pointsLabel" class="QLabel">
+                        <property name="text">
+                          <string>Баллы за выбранное задание</string>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget name="pointsInput" class="QSpinBox">
+                        <property name="maximum">
+                          <number>2147483647</number>
+                        </property>
+                        <property name="minimum">
+                          <number>1</number>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget name="updateButton" class="QPushButton">
+                        <property name="text">
+                          <string>Изменить стоимость</string>
+                        </property>
+                      </widget>
+                    </item>
+                  </layout>
+                </item>
+              </layout>
+            </widget>
+            <widget name="solutionsTab" class="QWidget">
+              <attribute name="title">
+                <string>Решения</string>
+              </attribute>
+              <layout name="solutionsPageLayout" class="QVBoxLayout">
+                <item>
+                  <widget name="entryBox" class="QGroupBox">
+                    <property name="title">
+                      <string>Регистрация решения</string>
+                    </property>
+                    <layout name="entryLayout" class="QVBoxLayout">
+                      <item>
+                        <layout name="fieldsLayout" class="QHBoxLayout" stretch="0,2,0,2,0,0,0">
+                          <item>
+                            <widget name="teamLabel" class="QLabel">
+                              <property name="text">
+                                <string>Команда</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget name="teamCombo" class="QComboBox" />
+                          </item>
+                          <item>
+                            <widget name="taskLabel" class="QLabel">
+                              <property name="text">
+                                <string>Задание</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget name="taskCombo" class="QComboBox" />
+                          </item>
+                          <item>
+                            <widget name="timeLabel" class="QLabel">
+                              <property name="text">
+                                <string>Время (МСК)</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget name="timeInput" class="QTimeEdit">
+                              <property name="displayFormat">
+                                <string>HH:mm:ss</string>
+                              </property>
+                              <property name="minimumTime">
+                                <time>
+                                  <hour>12</hour>
+                                  <minute>0</minute>
+                                  <second>0</second>
+                                </time>
+                              </property>
+                              <property name="time">
+                                <time>
+                                  <hour>12</hour>
+                                  <minute>0</minute>
+                                  <second>0</second>
+                                </time>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget name="addButton" class="QPushButton">
+                              <property name="text">
+                                <string>Добавить</string>
+                              </property>
+                            </widget>
+                          </item>
+                        </layout>
+                      </item>
+                    </layout>
+                  </widget>
+                </item>
+                <item>
+                  <widget name="solutionsTable" class="QTableView">
+                    <property name="selectionBehavior">
+                      <enum>QAbstractItemView::SelectRows</enum>
+                    </property>
+                    <property name="selectionMode">
+                      <enum>QAbstractItemView::SingleSelection</enum>
+                    </property>
+                    <property name="editTriggers">
+                      <set>QAbstractItemView::NoEditTriggers</set>
+                    </property>
+                  </widget>
+                </item>
+                <item>
+                  <widget name="deleteButton" class="QPushButton">
+                    <property name="text">
+                      <string>Удалить выбранное решение</string>
+                    </property>
+                  </widget>
+                </item>
+              </layout>
+            </widget>
+            <widget name="ratingTab" class="QWidget">
+              <attribute name="title">
+                <string>Рейтинг</string>
+              </attribute>
+              <layout name="ratingPageLayout" class="QVBoxLayout">
+                <item>
+                  <layout name="filterLayout" class="QHBoxLayout">
+                    <item>
+                      <widget name="amountLabel" class="QLabel">
+                        <property name="text">
+                          <string>Минимум решенных заданий</string>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget name="amountInput" class="QSpinBox">
+                        <property name="maximum">
+                          <number>12</number>
+                        </property>
+                        <property name="minimum">
+                          <number>1</number>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget name="findButton" class="QPushButton">
+                        <property name="text">
+                          <string>Найти</string>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget name="ratingButton" class="QPushButton">
+                        <property name="text">
+                          <string>Общий рейтинг</string>
+                        </property>
+                      </widget>
+                    </item>
+                  </layout>
+                </item>
+                <item>
+                  <widget name="ratingTable" class="QTableView">
+                    <property name="selectionBehavior">
+                      <enum>QAbstractItemView::SelectRows</enum>
+                    </property>
+                    <property name="selectionMode">
+                      <enum>QAbstractItemView::SingleSelection</enum>
+                    </property>
+                    <property name="editTriggers">
+                      <set>QAbstractItemView::NoEditTriggers</set>
+                    </property>
+                  </widget>
+                </item>
+              </layout>
+            </widget>
+          </widget>
+        </item>
+      </layout>
+    </widget>
+  </widget>
+  <resources />
+  <connections />
+</ui>

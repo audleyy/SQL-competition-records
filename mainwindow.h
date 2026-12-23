@@ -1,0 +1,41 @@
+#ifndef MAINWINDOW_H
+#define MAINWINDOW_H
+
+#include <QMainWindow>
+#include <QSqlQuery>
+#include <QSqlQueryModel>
+
+class Ui_MainWindow;
+
+class MainWindow : public QMainWindow {
+private:
+  Ui_MainWindow *ui;
+
+  QSqlQueryModel *teams;
+  QSqlQueryModel *participants;
+  QSqlQueryModel *tasks;
+  QSqlQueryModel *solutions;
+  QSqlQueryModel *rating;
+  QSqlQueryModel *unsolvedTasks;
+
+  bool prepareQuery(QSqlQuery &query, const QString &filename);
+  bool executeQuery(QSqlQuery &query);
+
+  void loadTeams();
+  void loadParticipants();
+  void loadTasks();
+  void loadSolutions();
+  void loadRating();
+  void loadUnsolvedTasks();
+  void loadActiveTeams();
+
+  void updatePoints();
+  void addSolution();
+  void deleteSolution();
+
+public:
+  MainWindow();
+  ~MainWindow();
+};
+
+#endif
