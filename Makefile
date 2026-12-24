@@ -8,7 +8,12 @@ QT_BIN = $(shell pkg-config --variable=libexecdir Qt6Core)
 
 TARGET = ctf-manager
 
-all: $(TARGET)
+all: cpp go
+
+cpp: $(TARGET)
+
+go:
+	cd Go && go build -buildvcs=false -o ../ctf-go .
 
 $(TARGET): main.cpp mainwindow.cpp mainwindow.h ui_mainwindow.h
 	$(CXX) $(CXXFLAGS) main.cpp mainwindow.cpp -o $(TARGET) $(LIBS)
@@ -17,6 +22,6 @@ ui_mainwindow.h: mainwindow.ui
 	$(QT_BIN)/uic mainwindow.ui -o ui_mainwindow.h
 
 clean:
-	rm -f $(TARGET)
+	rm -f $(TARGET) ctf-go ui_mainwindow.h
 
-.PHONY: all clean
+.PHONY: all cpp go clean

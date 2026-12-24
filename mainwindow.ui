@@ -48,6 +48,24 @@
                           </property>
                         </widget>
                       </item>
+                      <item>
+                        <layout class="QHBoxLayout" name="teamsButtons">
+                          <item>
+                            <widget class="QPushButton" name="addTeamButton">
+                              <property name="text">
+                                <string>Добавить</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QPushButton" name="removeTeamButton">
+                              <property name="text">
+                                <string>Удалить</string>
+                              </property>
+                            </widget>
+                          </item>
+                        </layout>
+                      </item>
                     </layout>
                   </widget>
                 </item>
@@ -69,6 +87,24 @@
                             <set>QAbstractItemView::NoEditTriggers</set>
                           </property>
                         </widget>
+                      </item>
+                      <item>
+                        <layout class="QHBoxLayout" name="participantsButtons">
+                          <item>
+                            <widget class="QPushButton" name="addParticipantButton">
+                              <property name="text">
+                                <string>Добавить</string>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QPushButton" name="removeParticipantButton">
+                              <property name="text">
+                                <string>Удалить</string>
+                              </property>
+                            </widget>
+                          </item>
+                        </layout>
                       </item>
                     </layout>
                   </widget>
@@ -116,6 +152,20 @@
                       <widget name="updateButton" class="QPushButton">
                         <property name="text">
                           <string>Изменить стоимость</string>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QPushButton" name="addTaskButton">
+                        <property name="text">
+                          <string>Добавить задание</string>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QPushButton" name="removeTaskButton">
+                        <property name="text">
+                          <string>Удалить задание</string>
                         </property>
                       </widget>
                     </item>
@@ -224,7 +274,14 @@
               </attribute>
               <layout name="ratingPageLayout" class="QVBoxLayout">
                 <item>
-                  <layout name="filterLayout" class="QHBoxLayout">
+                  <layout name="filterLayout" class="QHBoxLayout" stretch="1,0,0">
+                    <item>
+                      <widget class="QComboBox" name="reportCombo">
+                        <property name="accessibleName">
+                          <string>Вид отчета</string>
+                        </property>
+                      </widget>
+                    </item>
                     <item>
                       <widget name="amountLabel" class="QLabel">
                         <property name="text">
@@ -239,20 +296,6 @@
                         </property>
                         <property name="minimum">
                           <number>1</number>
-                        </property>
-                      </widget>
-                    </item>
-                    <item>
-                      <widget name="findButton" class="QPushButton">
-                        <property name="text">
-                          <string>Найти</string>
-                        </property>
-                      </widget>
-                    </item>
-                    <item>
-                      <widget name="ratingButton" class="QPushButton">
-                        <property name="text">
-                          <string>Общий рейтинг</string>
                         </property>
                       </widget>
                     </item>

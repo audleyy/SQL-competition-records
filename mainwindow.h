@@ -25,9 +25,16 @@ private:
   void loadParticipants();
   void loadTasks();
   void loadSolutions();
-  void loadRating();
+  void loadReport();
   void loadUnsolvedTasks();
-  void loadActiveTeams();
+
+  QString changes;
+
+  void refresh(int teamId = 0, int taskId = 0, bool onlyChanges = false);
+  bool dataChanged();
+
+  void addEntry(QString type);
+  void removeEntry(QString type);
 
   void updatePoints();
   void addSolution();
